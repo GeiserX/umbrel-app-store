@@ -1,0 +1,43 @@
+manifestVersion: 1.1
+id: geiserx-cashpilot
+category: finance
+name: CashPilot
+version: "3.1.0"
+tagline: Run passive income services and see what they earn
+description: >-
+  CashPilot runs passive income services on your Umbrel and shows what they earn in one web dashboard.
+  It covers bandwidth sharing, DePIN, storage and compute. You start a service from the catalog with a
+  guided setup, and CashPilot reads the providers' balances into one earnings history.
+
+
+  The services run in this app's own Docker daemon, never in umbrelOS's. A socket proxy stands between
+  CashPilot's worker and that daemon and refuses every Docker call the worker does not make. The services
+  are fenced off your home network and your Umbrel: they reach the internet only.
+
+
+  Limits on Umbrel:
+
+  - Services that need inbound ports, such as Mysterium and Storj, cannot receive them.
+
+  - Services cannot use a GPU or a folder on your Umbrel.
+
+  - Each service's data, its node identity among them, lives in this app's data. Uninstalling the app deletes it.
+    Back up the identities first.
+
+
+  On the first visit CashPilot asks for a setup token. Find it in the app's logs, in the line that says
+  "setup token".
+website: https://geiserx.github.io/CashPilot/
+dependencies: []
+repo: https://github.com/GeiserX/CashPilot
+support: https://github.com/GeiserX/CashPilot/issues
+port: 8650
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  First version on Umbrel, on CashPilot 3.1.0.
+developer: GeiserX
+submitter: GeiserX
+submission: https://github.com/GeiserX/umbrel-app-store
