@@ -41,6 +41,7 @@ If you run CashPilot on Umbrel, these tools and discounts can help:
 - **[Koinly](https://koinly.io/?via=FFF185D5)**: crypto tax reports for the tokens that your services pay out.
 - **[CoinTracking](https://cointracking.info?ref=G962413)**: **10% off** paid plans, for crypto tax reports and portfolio tracking.
 - **[BitBox](https://bitbox.swiss/?ref=zqjjajhn)**: an open-source hardware wallet for your payout addresses.
+- **[CashPilot](https://github.com/GeiserX/CashPilot)**: the self-hosted dashboard this store installs. Its repo has the worker, the Compose setup and the other install options.
 - More tools and discounts across GeiserX projects: **[geiserx.github.io/referrals](https://geiserx.github.io/referrals/)**.
 
 <sub>Some links above may be affiliate links. If you use them, the author may earn a small commission at no extra cost to you, which helps keep this project maintained. Direct support: [GitHub Sponsors](https://github.com/sponsors/geiserx) · [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).</sub>
