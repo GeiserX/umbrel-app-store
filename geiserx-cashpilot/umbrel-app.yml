@@ -4,20 +4,30 @@ storage:
   dataRoot: data
 category: finance
 name: CashPilot
-version: "3.6.0"
-tagline: Track earnings and manage CashPilot workers
+version: "3.6.0-1"
+tagline: Run passive income services on your Umbrel and track what they earn
 description: >-
-  CashPilot tracks earnings from bandwidth sharing, mining, compute, and
-  storage. This package installs the dashboard. To deploy services, connect
-  a CashPilot worker on a separate Linux machine or virtual machine. The
-  dashboard reaches workers over your private network.
+  CashPilotClub runs passive income services on your Umbrel and tracks what
+  they earn: bandwidth sharing, DePIN, storage and compute. This app installs
+  the dashboard and a worker on this Umbrel, so you can deploy services from
+  the catalog right away. Workers on other machines can join the same
+  dashboard.
 
-  On first launch, use the password shown by Umbrel as the CashPilot setup
-  token. Then choose your own CashPilot owner username and password.
+  The worker reaches Docker only through a socket proxy that refuses every
+  call it does not need: no privileged containers, no host folders, no
+  access to your other apps' containers. The services it deploys are fenced
+  off your home network and this Umbrel and reach the internet only.
+
+  On first launch, use the password shown by Umbrel as the setup token. Then
+  choose your own owner username and password.
+
+  Uninstalling the app removes the services it deployed. Their Docker
+  volumes stay, because they hold node identities and some hold a wallet.
+  Reinstall and redeploy to use them again.
 releaseNotes: >-
-  First release in the GeiserX community app store, on CashPilot 3.6.0.
-  This package is the dashboard only. Services run on CashPilot workers on
-  other machines.
+  The app now runs a worker on this Umbrel, behind a Docker socket proxy, so
+  you can deploy services without a second machine. Your dashboard, its data
+  and any workers on other machines stay as they are.
 developer: GeiserX
 website: https://cashpilot.club
 dependencies: []

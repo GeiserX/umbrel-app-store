@@ -13,7 +13,9 @@ GeiserX Umbrel App Store is a community app store for [umbrelOS](https://umbrel.
 ## Features
 
 - CashPilot 3.6.0, pinned by image digest.
-- The package installs the CashPilot dashboard only. It holds no Docker socket and runs no earning services.
+- The package installs the dashboard, a Docker socket proxy and a worker on the Umbrel. You can deploy earning services without a second machine.
+- Only the socket proxy mounts umbrelOS's Docker socket, read-only. The worker gets a filtered socket that refuses privileged containers, host folders and every container it did not create. The dashboard holds no socket.
+- The services the worker deploys are fenced off your home network and the Umbrel. They reach the internet only.
 - Umbrel's app password is the CashPilot setup token on the first visit. After that, you choose your own owner username and password.
 - Umbrel creates a fleet key for the app. CashPilot workers use it to connect to the dashboard.
 
@@ -26,9 +28,13 @@ GeiserX Umbrel App Store is a community app store for [umbrelOS](https://umbrel.
 
 On the first visit, CashPilot asks for a setup token. Enter the password that Umbrel shows for the app. Then create your CashPilot owner account.
 
-## Earning services need a worker
+## The worker on your Umbrel
 
-This package is the dashboard. The earning services (bandwidth sharing, storage, compute and mining) run on a CashPilot worker. Install the worker on another Linux machine or virtual machine on your private network. Then connect the worker from the dashboard's Fleet page. The worker setup is in the CashPilot [Getting started](https://github.com/GeiserX/CashPilot/blob/main/docs/getting-started.md) guide.
+The app runs a worker named `umbrel` next to the dashboard. It connects on its own, so the catalog can deploy earning services (bandwidth sharing, storage, compute and mining) on the Umbrel from the first visit. Umbrel updates the worker together with the app; the dashboard never updates it.
+
+To run services on more machines, install a worker on another Linux machine or virtual machine on your private network and connect it from the dashboard's Fleet page. The worker setup is in the CashPilot [Getting started](https://github.com/GeiserX/CashPilot/blob/main/docs/getting-started.md) guide.
+
+Uninstalling the app removes the services the worker deployed, their fenced network and its firewall rules. Their Docker volumes stay, because they hold node identities and some hold a wallet. Reinstall the app and redeploy a service to use its volume again.
 
 The dashboard can command its workers. Keep it on your LAN or VPN.
 
