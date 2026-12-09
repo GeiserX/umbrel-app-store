@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 # An update copies only the compose file, exports.sh and the hooks into an
 # install, so an install from before the local worker has no folder for it.
-# Docker would then create the folder as root, and the worker (uid 1000)
-# could not write its data. Create it for the worker before the app starts.
+# umbrelOS does not create a missing folder under the app's data root
+# (create_host_path: false), so the worker would not start. Create the folder
+# for the worker (uid 1000) before the app starts.
+#
+# The folder goes where umbrelOS mounts it from: APP_DATA_ROOT, which can sit
+# outside the app's folder when the data is moved to other storage. Releases
+# without APP_DATA_ROOT keep the data in the app's own data/ folder.
 set -euo pipefail
 app_data_dir="$(readlink -f "$(dirname "${BASH_SOURCE[0]}")/..")"
-if [[ ! -d "${app_data_dir}/data/worker" ]]; then
-  mkdir -p "${app_data_dir}/data/worker"
-  chown 1000:1000 "${app_data_dir}/data/worker"
+data_root="${APP_DATA_ROOT:-${app_data_dir}/data}"
+if [[ ! -d "${data_root}/worker" ]]; then
+  mkdir -p "${data_root}/worker"
+  chown 1000:1000 "${data_root}/worker"
 fi
