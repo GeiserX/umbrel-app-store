@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# An update copies only the compose file, exports.sh and the hooks into an
+# install, so an install from before the local worker has no folder for it.
+# Docker would then create the folder as root, and the worker (uid 1000)
+# could not write its data. Create it for the worker before the app starts.
+set -euo pipefail
+app_data_dir="$(readlink -f "$(dirname "${BASH_SOURCE[0]}")/..")"
+if [[ ! -d "${app_data_dir}/data/worker" ]]; then
+  mkdir -p "${app_data_dir}/data/worker"
+  chown 1000:1000 "${app_data_dir}/data/worker"
+fi
