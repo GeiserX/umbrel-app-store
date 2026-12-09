@@ -21,9 +21,9 @@ description: >-
   On first launch, use the password shown by Umbrel as the setup token. Then
   choose your own owner username and password.
 
-  Uninstalling the app removes the services it deployed. Their Docker
-  volumes stay, because they hold node identities and some hold a wallet.
-  Reinstall and redeploy to use them again.
+  Before you uninstall the app, remove each service from the dashboard.
+  Uninstalling does not remove the services the worker deployed, and they
+  would keep running without the worker that fences them.
 releaseNotes: >-
   The app now runs a worker on this Umbrel, behind a Docker socket proxy, so
   you can deploy services without a second machine. Your dashboard, its data

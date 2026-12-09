@@ -34,7 +34,7 @@ The app runs a worker named `umbrel` next to the dashboard. It connects on its o
 
 To run services on more machines, install a worker on another Linux machine or virtual machine on your private network and connect it from the dashboard's Fleet page. The worker setup is in the CashPilot [Getting started](https://github.com/GeiserX/CashPilot/blob/main/docs/getting-started.md) guide.
 
-Uninstalling the app removes the services the worker deployed, their fenced network and its firewall rules. Their Docker volumes stay, because they hold node identities and some hold a wallet. Reinstall the app and redeploy a service to use its volume again.
+Before you uninstall the app, remove each service from the dashboard. umbrelOS uninstalls an app by stopping it and deleting its data, and it runs no uninstall step that could remove the services. A service left behind keeps running without the worker that keeps its fence in place. CashPilot's [uninstall guide](https://github.com/GeiserX/CashPilot/blob/main/docs/uninstall.md) removes any that are left, from a terminal on the Umbrel.
 
 The dashboard can command its workers. Keep it on your LAN or VPN.
 

@@ -26,6 +26,11 @@ services:
     volumes:
       # The credential store and its key. Only this container mounts it.
       - "${APP_DATA_DIR}/data/ui:/data"
+    # default is umbrelOS's shared network, for Umbrel's app gateway.
+    # cashpilot is this app's own, where the worker reaches the dashboard.
+    networks:
+      - default
+      - cashpilot
     command:
       - sh
       - -ec
@@ -128,9 +133,17 @@ services:
       CASHPILOT_UPGRADE_MODE: announce
       # The earners are fenced off your LAN and this Umbrel by default.
       CASHPILOT_ISOLATION: auto
+    # Only on this app's own network, never on umbrelOS's shared one: "ui"
+    # resolves to this app's dashboard and no other app's service, so the
+    # worker's key goes nowhere else, and no other app reaches the worker's API.
+    networks:
+      - cashpilot
     depends_on:
       - socket-proxy
       - ui
+
+networks:
+  cashpilot:
 
 volumes:
   # Holds only the filtered socket. A Docker volume, not a folder in the app's
