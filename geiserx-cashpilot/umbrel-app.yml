@@ -3,7 +3,7 @@ id: geiserx-cashpilot
 storage:
   dataRoot: data
 category: finance
-name: CashPilot
+name: CashPilotClub
 version: "3.6.0-1"
 tagline: Run passive income services on your Umbrel and track what they earn
 description: >-
@@ -20,6 +20,8 @@ description: >-
 
   On first launch, use the password shown by Umbrel as the setup token. Then
   choose your own owner username and password.
+
+  CashPilotClub was called CashPilot before. Only the name changed.
 
   Before you uninstall the app, remove each service from the dashboard.
   Uninstalling does not remove the services the worker deployed, and they
