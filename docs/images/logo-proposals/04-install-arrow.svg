@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="GeiserX Umbrel App Store logo: install arrow over the CashPilot sun">
-<defs>
-<linearGradient id="sunL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD54F" /><stop offset=".4" stop-color="#FF9800" /><stop offset=".72" stop-color="#E91E63" /><stop offset="1" stop-color="#AB47BC" /></linearGradient>
-<linearGradient id="pk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f43f5e" /><stop offset="1" stop-color="#fb7185" /></linearGradient>
-<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f43f5e" /><stop offset="1" stop-color="#22d3ee" /></linearGradient>
-<mask id="b" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff" /><rect x="84.0" y="267.9" width="344.0" height="17.7" /><rect x="84.0" y="306.8" width="344.0" height="23.0" /><rect x="84.0" y="351.1" width="344.0" height="28.3" /></mask>
-</defs>
-<circle cx="256" cy="256" r="248" fill="#0b0620" /><circle cx="256" cy="236" r="170" fill="url(#sunL)" mask="url(#b)" /><path d="M226 96h60v150h62l-92 100-92-100h62z" fill="#22d3ee" stroke="#0b0620" stroke-width="14" stroke-linejoin="round" /><path d="M126 380v34a20 20 0 0 0 20 20h220a20 20 0 0 0 20-20v-34" fill="none" stroke="#22d3ee" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
-</svg>
