@@ -13,6 +13,9 @@ Beads is issue tracking that lives in your repo, making it perfect for AI coding
 ### Essential Commands
 
 ```bash
+# Fresh clone: load the shared issue database (run once)
+bd bootstrap
+
 # Create new issues
 bd create "Add user authentication"
 
@@ -24,7 +27,7 @@ bd show <issue-id>
 
 # Update issue status
 bd update <issue-id> --claim
-bd update <issue-id> --status done
+bd close <issue-id>
 
 # Sync with Dolt remote
 bd dolt push
