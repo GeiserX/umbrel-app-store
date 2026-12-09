@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/banner.svg" alt="GeiserX Umbrel App Store" width="100%">
+</p>
+
 <h1 align="center">GeiserX Umbrel App Store</h1>
 
 <p align="center">
