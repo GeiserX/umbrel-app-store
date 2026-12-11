@@ -5,7 +5,7 @@ storage:
 category: finance
 name: CashPilotClub
 version: "3.6.0-1"
-tagline: Run passive income services on your Umbrel and track what they earn
+tagline: Run earning apps on your Umbrel and track 66 in one place
 description: >-
   CashPilotClub runs passive income services on your Umbrel and tracks what
   they earn: bandwidth sharing, DePIN, storage and compute. This app installs
@@ -37,7 +37,10 @@ repo: https://github.com/GeiserX/CashPilot
 support: https://github.com/GeiserX/CashPilot/issues
 port: 18345
 icon: https://raw.githubusercontent.com/GeiserX/CashPilot/main/docs/images/icon.svg
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/GeiserX/CashPilot/e473c9ecc5bf0a0166dc24ce1f0fffe5cbe27838/docs/images/screenshots/dashboard.png
+  - https://raw.githubusercontent.com/GeiserX/CashPilot/e473c9ecc5bf0a0166dc24ce1f0fffe5cbe27838/docs/images/screenshots/fleet.png
+  - https://raw.githubusercontent.com/GeiserX/CashPilot/e473c9ecc5bf0a0166dc24ce1f0fffe5cbe27838/docs/images/screenshots/onboarding.png
 path: ""
 defaultUsername: ""
 defaultPassword: ""
