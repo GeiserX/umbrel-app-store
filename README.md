@@ -17,7 +17,7 @@ CashPilot is now CashPilotClub. Only the name changed: the app id `geiserx-cashp
 - CashPilotClub 3.6.0, pinned by image digest.
 - The package installs the dashboard, a Docker socket proxy and a worker on the Umbrel. You can deploy earning services without a second machine.
 - Only the socket proxy mounts umbrelOS's Docker socket, read-only. The worker gets a filtered socket that refuses privileged containers, host folders and every container it did not create. The dashboard holds no socket.
-- The services the worker deploys are fenced off your home network and the Umbrel. They reach the internet only.
+- The worker also fences the services it deploys off your home network and the Umbrel when it can. That fence is not tested on umbrelOS yet. The Fleet page shows whether it is in place, and the worker refuses deploys while it is missing.
 - Umbrel's app password is the CashPilotClub setup token on the first visit. After that, you choose your own owner username and password.
 - Umbrel creates a fleet key for the app. CashPilotClub workers use it to connect to the dashboard.
 
@@ -36,7 +36,7 @@ The app runs a worker named `umbrel` next to the dashboard. It connects on its o
 
 To run services on more machines, install a worker on another Linux machine or virtual machine on your private network and connect it from the dashboard's Fleet page. The worker setup is in the CashPilotClub [Getting started](https://github.com/GeiserX/CashPilot/blob/main/docs/getting-started.md) guide.
 
-Before you uninstall the app, remove each service from the dashboard. umbrelOS uninstalls an app by stopping it and deleting its data, and it runs no uninstall step that could remove the services. A service left behind keeps running without the worker that keeps its fence in place. CashPilotClub's [uninstall guide](https://github.com/GeiserX/CashPilot/blob/main/docs/uninstall.md) removes any that are left, from a terminal on the Umbrel.
+Before you uninstall the app, remove each service from the dashboard. umbrelOS uninstalls an app by stopping it and deleting its data, and it runs no uninstall step that could remove the services. A service left behind keeps running without the worker that manages it. CashPilotClub's [uninstall guide](https://github.com/GeiserX/CashPilot/blob/main/docs/uninstall.md) removes any that are left, from a terminal on the Umbrel.
 
 The dashboard can command its workers. Keep it on your LAN or VPN.
 
