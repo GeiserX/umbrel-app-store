@@ -38,8 +38,8 @@ support: https://github.com/GeiserX/CashPilot/issues
 port: 18345
 icon: https://raw.githubusercontent.com/GeiserX/CashPilot/main/docs/images/icon.svg
 gallery:
-  - https://raw.githubusercontent.com/GeiserX/CashPilot/e473c9ecc5bf0a0166dc24ce1f0fffe5cbe27838/docs/images/screenshots/dashboard.png
-  - https://raw.githubusercontent.com/GeiserX/CashPilot/e473c9ecc5bf0a0166dc24ce1f0fffe5cbe27838/docs/images/screenshots/fleet.png
+  - https://raw.githubusercontent.com/GeiserX/umbrel-app-store/main/gallery/geiserx-cashpilot/dashboard.png
+  - https://raw.githubusercontent.com/GeiserX/umbrel-app-store/main/gallery/geiserx-cashpilot/fleet.png
   - https://raw.githubusercontent.com/GeiserX/CashPilot/e473c9ecc5bf0a0166dc24ce1f0fffe5cbe27838/docs/images/screenshots/onboarding.png
 path: ""
 defaultUsername: ""
