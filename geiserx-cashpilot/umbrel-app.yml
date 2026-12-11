@@ -15,8 +15,10 @@ description: >-
 
   The worker reaches Docker only through a socket proxy that refuses every
   call it does not need: no privileged containers, no host folders, no
-  access to your other apps' containers. The services it deploys are fenced
-  off your home network and this Umbrel and reach the internet only.
+  access to your other apps' containers. The worker also fences the services
+  it deploys off your home network and this Umbrel when it can. That fence is
+  not tested on umbrelOS yet. The Fleet page shows whether it is in place, and
+  the worker refuses deploys while it is missing.
 
   On first launch, use the password shown by Umbrel as the setup token. Then
   choose your own owner username and password.
@@ -25,7 +27,7 @@ description: >-
 
   Before you uninstall the app, remove each service from the dashboard.
   Uninstalling does not remove the services the worker deployed, and they
-  would keep running without the worker that fences them.
+  would keep running without the worker that manages them.
 releaseNotes: >-
   The app now runs a worker on this Umbrel, behind a Docker socket proxy, so
   you can deploy services without a second machine. Your dashboard, its data

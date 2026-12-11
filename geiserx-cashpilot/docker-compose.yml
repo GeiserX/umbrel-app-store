@@ -131,7 +131,8 @@ services:
       CASHPILOT_PROXY_POLICY: bf36af85a1e0f393
       # Umbrel updates this app. The dashboard never updates this worker.
       CASHPILOT_UPGRADE_MODE: announce
-      # The earners are fenced off your LAN and this Umbrel by default.
+      # The worker fences the earners off your LAN and this Umbrel when it can.
+      # The fence is not tested on umbrelOS yet; the Fleet page shows its state.
       CASHPILOT_ISOLATION: auto
     # Only on this app's own network, never on umbrelOS's shared one: "ui"
     # resolves to this app's dashboard and no other app's service, so the
