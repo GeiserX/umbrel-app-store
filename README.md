@@ -14,7 +14,7 @@ CashPilot is now CashPilotClub. Only the name changed: the app id `geiserx-cashp
 
 ## Features
 
-- CashPilotClub 3.6.0, pinned by image digest.
+- CashPilotClub 3.7.0, pinned by image digest.
 - The package installs the dashboard, a Docker socket proxy and a worker on the Umbrel. You can deploy earning services without a second machine.
 - Only the socket proxy mounts umbrelOS's Docker socket, read-only. The worker gets a filtered socket that refuses privileged containers, host folders and every container it did not create. The dashboard holds no socket.
 - The worker also fences the services it deploys off your home network and the Umbrel when it can. That fence is not tested on umbrelOS yet. When it is missing, the Fleet page says so and the worker refuses deploys until it is back.

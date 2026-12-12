@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: finance
 name: CashPilotClub
-version: "3.6.0-1"
+version: "3.7.0-1"
 tagline: Run earning apps on your Umbrel and track 66 in one place
 description: >-
   CashPilotClub runs passive income services on your Umbrel and tracks what
@@ -29,9 +29,9 @@ description: >-
   Uninstalling does not remove the services the worker deployed, and they
   would keep running without the worker that manages them.
 releaseNotes: >-
-  The app now runs a worker on this Umbrel, behind a Docker socket proxy, so
-  you can deploy services without a second machine. Your dashboard, its data
-  and any workers on other machines stay as they are.
+  CashPilotClub 3.7.0. The dashboard and the worker on this Umbrel both move
+  to 3.7.0. Your dashboard, its data and any workers on other machines stay as
+  they are.
 developer: GeiserX
 website: https://cashpilot.club
 dependencies: []
