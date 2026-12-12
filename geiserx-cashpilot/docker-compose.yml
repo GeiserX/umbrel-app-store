@@ -132,7 +132,7 @@ services:
       # Umbrel updates this app. The dashboard never updates this worker.
       CASHPILOT_UPGRADE_MODE: announce
       # The worker fences the earners off your LAN and this Umbrel when it can.
-      # The fence is not tested on umbrelOS yet; the Fleet page shows its state.
+      # The fence is not tested on umbrelOS yet; the Fleet page warns when it is missing.
       CASHPILOT_ISOLATION: auto
     # Only on this app's own network, never on umbrelOS's shared one: "ui"
     # resolves to this app's dashboard and no other app's service, so the
