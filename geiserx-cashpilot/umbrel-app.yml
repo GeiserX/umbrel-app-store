@@ -17,8 +17,8 @@ description: >-
   call it does not need: no privileged containers, no host folders, no
   access to your other apps' containers. The worker also fences the services
   it deploys off your home network and this Umbrel when it can. That fence is
-  not tested on umbrelOS yet. The Fleet page shows whether it is in place, and
-  the worker refuses deploys while it is missing.
+  not tested on umbrelOS yet. When it is missing, the Fleet page says so and
+  the worker refuses deploys until it is back.
 
   On first launch, use the password shown by Umbrel as the setup token. Then
   choose your own owner username and password.
