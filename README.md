@@ -38,6 +38,21 @@ To run services on more machines, install a worker on another Linux machine or v
 
 Before you uninstall the app, remove each service from the dashboard. umbrelOS uninstalls an app by stopping it and deleting its data, and it runs no uninstall step that could remove the services. A service left behind keeps running without the worker that manages it. CashPilotClub's [uninstall guide](https://github.com/GeiserX/CashPilot/blob/main/docs/uninstall.md) removes any that are left, from a terminal on the Umbrel.
 
+### Cleaning up on Umbrel after uninstall
+
+If you uninstalled CashPilotClub from umbrelOS while earning services were still deployed, run these commands in a terminal on your Umbrel to remove leftover containers, the isolation network, and the filtered-socket volume while keeping your service data volumes intact:
+
+```sh
+# 1. Stop and remove any leftover CashPilot-managed earner containers
+docker ps -a --filter label=cashpilot.managed=true -q | xargs -r docker rm -f
+
+# 2. Remove the CashPilot isolation network if still present (and flush any leftover firewall rules per the uninstall guide)
+docker network rm cashpilot-earners 2>/dev/null || true
+
+# 3. Remove the filtered Docker socket volume (service data volumes are untouched)
+docker volume rm geiserx-cashpilot_docker_api 2>/dev/null || true
+```
+
 The dashboard can command its workers. Keep it on your LAN or VPN.
 
 ## Related projects
