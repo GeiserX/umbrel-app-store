@@ -44,10 +44,11 @@ If you uninstalled CashPilotClub from umbrelOS while earning services were still
 
 ```sh
 # 1. Stop and remove any leftover CashPilot-managed earner containers
+docker ps -a --filter label=cashpilot.managed=true -q | xargs -r docker stop
 docker ps -a --filter label=cashpilot.managed=true -q | xargs -r docker rm -f
 
 # 2. Remove the CashPilot isolation network if still present (and flush any leftover firewall rules per the uninstall guide)
-docker network rm cashpilot-earners 2>/dev/null || true
+docker network ls -q --filter label=cashpilot.isolation=managed | xargs -r docker network rm
 
 # 3. Remove the filtered Docker socket volume (service data volumes are untouched)
 docker volume rm geiserx-cashpilot_docker_api 2>/dev/null || true
