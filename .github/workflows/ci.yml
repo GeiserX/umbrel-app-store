@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate Umbrel compose with stub APP_* env (Matrix row 13)
+        env:
+          APP_DATA_DIR: /tmp/umbrel-test
+          APP_PASSWORD: stub-password
+          APP_CASHPILOT_FLEET_KEY: stub-fleet-key
+        run: |
+          set -euo pipefail
+          stub=$(mktemp)
+          trap 'rm -f "$stub"' EXIT
+          printf 'services:\n  app_proxy:\n    image: stub\n' > "$stub"
+          docker compose -f geiserx-cashpilot/docker-compose.yml -f "$stub" config >/dev/null
+      - name: Verify route whitelist, no Python heredoc, no floating latest, and D6 default
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          text = Path("geiserx-cashpilot/docker-compose.yml").read_text(encoding="utf-8")
+          assert ":latest" not in text
+          assert "app.database" not in text and "uvicorn" not in text
+          assert "CASHPILOT_UMBREL_SETUP_TOKEN:" in text
+          assert "CASHPILOT_EARNER_SECRETS: file" in text
+          assert "drumsergio/cashpilot-socket-proxy:" in text
+          m = re.search(r'PROXY_AUTH_WHITELIST:\s*"([^"]+)"', text)
+          assert m, "missing PROXY_AUTH_WHITELIST"
+          routes = {r.strip() for r in m.group(1).split(",")}
+          assert routes == {
+              "/api/workers/heartbeat",
+              "/api/workers/earnings-import",
+              "/api/workers/retire",
+          }, routes
+          PY
